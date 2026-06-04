@@ -1,4 +1,4 @@
-// Produtos ficam em ordem de chegada; links novos atualizam o item existente no lugar.
+// Produtos ficam cadastrados em ordem de chegada; a vitrine mostra do mais recente ao mais antigo.
 const products = [
   {
     name: "Álbum Figurinhas Oficial Copa Do Mundo 2026 + 35 Figurinhas",
@@ -445,6 +445,31 @@ const products = [
 ];
 
 const productsGrid = document.querySelector("#productsGrid");
+const productSearch = document.querySelector("#productSearch");
+const categoryFilter = document.querySelector("#categoryFilter");
+const clearFilters = document.querySelector("#clearFilters");
+const productsCount = document.querySelector("#productsCount");
+const productsEmpty = document.querySelector("#productsEmpty");
+const displayProducts = [...products].reverse();
+
+function normalizeText(value) {
+  return value
+    .toString()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+function populateCategoryFilter() {
+  const categories = [...new Set(displayProducts.map((product) => product.category))];
+
+  categories.forEach((category) => {
+    const option = document.createElement("option");
+    option.value = category;
+    option.textContent = category;
+    categoryFilter.append(option);
+  });
+}
 
 function createProductCard(product) {
   const benefits = product.benefits.map((benefit) => `<li>${benefit}</li>`).join("");
@@ -479,8 +504,42 @@ function createProductCard(product) {
   `;
 }
 
-function renderProducts() {
-  productsGrid.innerHTML = products.map(createProductCard).join("");
+function getFilteredProducts() {
+  const searchTerm = normalizeText(productSearch.value.trim());
+  const selectedCategory = categoryFilter.value;
+
+  return displayProducts.filter((product) => {
+    const searchableText = normalizeText(
+      [product.name, product.category, product.description, product.benefits.join(" ")].join(" ")
+    );
+    const matchesSearch = !searchTerm || searchableText.includes(searchTerm);
+    const matchesCategory = !selectedCategory || product.category === selectedCategory;
+
+    return matchesSearch && matchesCategory;
+  });
 }
 
+function updateProductsCount(count) {
+  productsCount.textContent =
+    count === 1 ? "1 produto encontrado" : `${count} produtos encontrados`;
+}
+
+function renderProducts() {
+  const filteredProducts = getFilteredProducts();
+
+  productsGrid.innerHTML = filteredProducts.map(createProductCard).join("");
+  productsEmpty.hidden = filteredProducts.length > 0;
+  updateProductsCount(filteredProducts.length);
+}
+
+function clearProductFilters() {
+  productSearch.value = "";
+  categoryFilter.value = "";
+  renderProducts();
+}
+
+populateCategoryFilter();
+productSearch.addEventListener("input", renderProducts);
+categoryFilter.addEventListener("change", renderProducts);
+clearFilters.addEventListener("click", clearProductFilters);
 renderProducts();

@@ -69,8 +69,27 @@
         <div class="section-heading">
           <span>Catálogo</span>
           <h2>Produtos em destaque</h2>
-          <p>Atualize o array em <strong>script.js</strong> para adicionar novos achadinhos.</p>
         </div>
+        <div class="products-toolbar" role="search" aria-label="Filtrar produtos">
+          <div class="filter-field filter-field-search">
+            <label class="sr-only" for="productSearch">Buscar produto</label>
+            <input
+              id="productSearch"
+              type="search"
+              autocomplete="off"
+              placeholder="Buscar produto"
+            />
+          </div>
+          <div class="filter-field">
+            <label class="sr-only" for="categoryFilter">Categoria</label>
+            <select id="categoryFilter" aria-label="Categoria">
+              <option value="">Todas as categorias</option>
+            </select>
+          </div>
+          <button class="filter-clear" id="clearFilters" type="button">Limpar</button>
+        </div>
+        <p class="products-count" id="productsCount" aria-live="polite"></p>
+        <div class="products-empty" id="productsEmpty" hidden>Nenhum produto encontrado.</div>
         <div class="products-grid" id="productsGrid" aria-live="polite"></div>
       </section>
 

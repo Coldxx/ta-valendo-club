@@ -35,6 +35,17 @@ a {
   text-decoration: none;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .site-header {
   position: sticky;
   top: 0;
@@ -285,6 +296,74 @@ a {
   color: var(--muted);
 }
 
+.products-toolbar {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+.filter-field input,
+.filter-field select,
+.filter-clear {
+  width: 100%;
+  min-height: 46px;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 700;
+}
+
+.filter-field input,
+.filter-field select {
+  padding: 0 14px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  color: var(--text);
+  outline: none;
+}
+
+.filter-field input:focus,
+.filter-field select:focus {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 3px rgba(105, 0, 232, 0.14);
+}
+
+.filter-field input::placeholder {
+  color: #8b7c99;
+}
+
+.filter-clear {
+  padding: 0 16px;
+  background: var(--purple);
+  border: 1px solid var(--purple);
+  color: var(--white);
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.filter-clear:hover {
+  background: var(--purple-soft);
+  transform: translateY(-1px);
+}
+
+.products-count {
+  min-height: 22px;
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.products-empty {
+  margin: 0 0 18px;
+  padding: 16px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-weight: 800;
+  text-align: center;
+}
+
 .products-grid {
   display: grid;
   gap: 18px;
@@ -509,6 +588,15 @@ a {
   .primary-button {
     width: fit-content;
     padding-inline: 22px;
+  }
+
+  .products-toolbar {
+    grid-template-columns: minmax(220px, 1fr) minmax(190px, 240px) auto;
+    align-items: center;
+  }
+
+  .filter-clear {
+    min-width: 96px;
   }
 
   .products-grid {
