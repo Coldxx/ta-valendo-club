@@ -211,58 +211,98 @@ a {
   filter: drop-shadow(0 10px 16px rgba(18, 0, 32, 0.28));
 }
 
-.showcase-shirt {
-  position: relative;
+.showcase-deal {
   display: grid;
-  width: 110px;
-  height: 118px;
-  place-items: end center;
+  grid-column: 1 / -1;
+  grid-template-columns: 116px 1fr;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
 }
 
-.shirt-body {
+.showcase-text {
+  min-width: 0;
+}
+
+.showcase-text:only-child {
+  grid-column: 1 / -1;
+}
+
+.showcase-thumb {
   display: grid;
-  width: 84px;
-  height: 96px;
+  width: 116px;
+  height: 116px;
   place-items: center;
-  background: linear-gradient(150deg, #1457c9, #0b3b93);
-  border: 4px solid #f3c300;
-  border-radius: 12px 12px 18px 18px;
-  color: var(--yellow);
-  font-size: 1.35rem;
+  background: var(--white);
+  border-radius: var(--radius);
+}
+
+.showcase-thumb img {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+}
+
+.showcase-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--green);
+  font-size: 0.74rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.showcase-card p b {
+  color: var(--white);
+  font-size: 1.2rem;
   font-weight: 900;
 }
 
-.shirt-body::before,
-.shirt-body::after {
-  position: absolute;
-  top: 34px;
-  width: 34px;
-  height: 48px;
-  background: #1457c9;
-  border: 4px solid #f3c300;
-  content: "";
+.showcase-card p b,
+.showcase-card p s {
+  white-space: nowrap;
 }
 
-.shirt-body::before {
-  left: 2px;
-  transform: rotate(28deg);
-  border-radius: 16px 6px 8px 12px;
+.showcase-card p s {
+  margin: 0 6px;
+  color: #b9a8cf;
 }
 
-.shirt-body::after {
-  right: 2px;
-  transform: rotate(-28deg);
-  border-radius: 6px 16px 12px 8px;
+.showcase-discount {
+  display: inline-block;
+  padding: 2px 8px;
+  background: var(--green);
+  border-radius: 999px;
+  color: var(--purple);
+  font-size: 0.74rem;
+  font-weight: 900;
+  white-space: nowrap;
 }
 
-.shirt-neck {
-  position: absolute;
-  top: 18px;
-  z-index: 2;
-  width: 30px;
-  height: 17px;
+.showcase-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--yellow);
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.campaign-pill {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 7px 12px;
   background: var(--purple);
-  border-radius: 0 0 18px 18px;
+  border-radius: 999px;
+  color: var(--yellow);
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.campaign-pill[hidden] {
+  display: none;
 }
 
 .section {
@@ -345,9 +385,15 @@ a {
   transform: translateY(-1px);
 }
 
+.prices-note {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
 .products-count {
   min-height: 22px;
-  margin: 0 0 16px;
+  margin: 0 0 4px;
   color: var(--muted);
   font-size: 0.92rem;
   font-weight: 800;

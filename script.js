@@ -1,4 +1,11 @@
+// Data da última conferência de preços no Mercado Livre (aparece abaixo do filtro).
+const pricesCheckedAt = "17/11/2026";
+
+// Selo de campanha no topo. Some sozinho depois da data em "until" (AAAA-MM-DD).
+const campaign = { label: "Semana de Black Friday", until: "2026-11-30" };
+
 // Produtos ficam cadastrados em ordem de chegada; a vitrine mostra do mais recente ao mais antigo.
+// Produto com "active: false" fica guardado aqui, mas não aparece no site.
 const products = [
   {
     name: "Álbum Figurinhas Oficial Copa Do Mundo 2026 + 35 Figurinhas",
@@ -13,9 +20,11 @@ const products = [
     price: "R$ 67,80",
     originalPrice: "R$ 99,86",
     discount: "32% OFF",
-    badge: "assets/selo-ta-valendo-club.png",
+    badge: "assets/selo-ta-valendo-club.webp",
     image: "assets/products/album-copa-2026-35-figurinhas.webp",
     link: "https://meli.la/14QtQEQ",
+    active: false,
+    inactiveReason: "Anúncio pausado no Mercado Livre (17/11/2026)",
   },
   {
     name: "Camiseta Copa 2026 Esportiva Dryfit 100 Poliéster Brasileiro Azul M",
@@ -30,9 +39,11 @@ const products = [
     price: "R$ 75,99",
     originalPrice: "",
     discount: "",
-    badge: "assets/selo-ta-valendo-club.png",
+    badge: "assets/selo-ta-valendo-club.webp",
     image: "assets/products/camiseta-copa-2026-dryfit-azul.webp",
     link: "https://meli.la/1KngZFa",
+    active: false,
+    inactiveReason: "Anúncio pausado no Mercado Livre (17/11/2026)",
   },
   {
     name: "Parafusadeira E Furadeira De Impacto WF 12K3.2 WAP Amarelo 127/220v 60hz",
@@ -44,16 +55,16 @@ const products = [
       "Bateria para uso sem fio",
       "Boa para reparos domésticos",
     ],
-    price: "R$ 119,97",
-    originalPrice: "R$ 179,90",
-    discount: "33% OFF no Pix ou Saldo no Mercado Pago",
-    badge: "assets/selo-ta-valendo-club.png",
+    price: "R$ 116,10",
+    originalPrice: "R$ 196,00",
+    discount: "40% OFF no Pix",
+    badge: "assets/selo-ta-valendo-club.webp",
     image: "assets/products/parafusadeira-wap-wf-12k3-2.webp",
     link: "https://meli.la/1LWW88c",
   },
   {
     name: "Perfume Desodorante Colônia Feminina Hello Kitty Apaixonada 25ml Jequiti",
-    category: "Perfumes",
+    category: "Perfumaria",
     description:
       "Colônia Hello Kitty Apaixonada com fragrância frutal confortável, delicada e perfeita para uso diário.",
     benefits: [
@@ -64,13 +75,15 @@ const products = [
     price: "R$ 23,31",
     originalPrice: "R$ 25,90",
     discount: "10% OFF no Pix",
-    badge: "assets/selo-ta-valendo-club.png",
+    badge: "assets/selo-ta-valendo-club.webp",
     image: "assets/products/hello-kitty-apaixonada-jequiti.png",
     link: "https://meli.la/1eNqUKf",
+    active: false,
+    inactiveReason: "Anúncio pausado no Mercado Livre (17/11/2026)",
   },
   {
     name: "Perfume Cebolinha Deo Colônia Jequiti 50ml - Embalagem Vidro Turma Da Mônica",
-    category: "Perfumes",
+    category: "Perfumaria",
     description:
       "Deo colônia Cebolinha Turma da Mônica com embalagem de vidro, notas cítricas e fundo amadeirado.",
     benefits: [
@@ -78,11 +91,11 @@ const products = [
       "Notas de bergamota, limão, sândalo e âmbar",
       "Produto vegano e livre de crueldade",
     ],
-    price: "R$ 44,90",
-    originalPrice: "",
-    discount: "",
-    badge: "assets/selo-ta-valendo-club.png",
-    image: "assets/products/cebolinha-jequiti-50ml.png",
+    price: "R$ 59,90",
+    originalPrice: "R$ 79,90",
+    discount: "25% OFF",
+    badge: "assets/selo-ta-valendo-club.webp",
+    image: "assets/products/cebolinha-jequiti-50ml.webp",
     link: "https://meli.la/1ucYSWF",
   },
   {
@@ -95,16 +108,18 @@ const products = [
       "Boa para jogos e eventos",
       "Item prático para decoração de Copa",
     ],
-    price: "R$ 25,12",
+    price: "R$ 25,90",
     originalPrice: "",
     discount: "",
-    badge: "assets/selo-ta-valendo-club.png",
+    badge: "assets/selo-ta-valendo-club.webp",
     image: "assets/products/bandeira-brasil-torcida-copa.webp",
     link: "https://meli.la/2BU4hee",
+    active: false,
+    inactiveReason: "Item de Copa, fora de época. O anúncio segue ativo (17/11/2026)",
   },
   {
     name: "Ez Vip Black - Eau De Parfum 100ml Exclusivo",
-    category: "Perfumes",
+    category: "Perfumaria",
     description:
       "Eau de Parfum EZ Vip Black de 100 ml com proposta marcante para uso diário ou presente.",
     benefits: [
@@ -112,16 +127,16 @@ const products = [
       "Eau de Parfum exclusivo",
       "Boa opção para presente",
     ],
-    price: "R$ 39,00",
-    originalPrice: "R$ 68,90",
-    discount: "43% OFF",
-    badge: "assets/selo-ta-valendo-club.png",
+    price: "R$ 68,90",
+    originalPrice: "",
+    discount: "",
+    badge: "assets/selo-ta-valendo-club.webp",
     image: "assets/products/ez-vip-black-edp-100ml.webp",
     link: "https://meli.la/2GzXLRE",
   },
   {
     name: "Ez Scand - Eau De Parfum 100ml Exclusivo",
-    category: "Perfumes",
+    category: "Perfumaria",
     description:
       "Eau de Parfum EZ Scand de 100 ml em frasco exclusivo para completar a rotina.",
     benefits: [
@@ -132,13 +147,15 @@ const products = [
     price: "R$ 42,00",
     originalPrice: "R$ 68,90",
     discount: "39% OFF",
-    badge: "assets/selo-ta-valendo-club.png",
+    badge: "assets/selo-ta-valendo-club.webp",
     image: "assets/products/ez-scand-edp-100ml.webp",
     link: "https://meli.la/1E8NajD",
+    active: false,
+    inactiveReason: "Anúncio finalizado no Mercado Livre (17/11/2026)",
   },
   {
     name: "Ez Vip Men - Eau De Parfum 100ml Exclusivo",
-    category: "Perfumes",
+    category: "Perfumaria",
     description:
       "Eau de Parfum EZ Vip Men de 100 ml com perfil masculino e frasco exclusivo.",
     benefits: [
@@ -149,13 +166,15 @@ const products = [
     price: "R$ 39,00",
     originalPrice: "R$ 68,90",
     discount: "43% OFF",
-    badge: "assets/selo-ta-valendo-club.png",
+    badge: "assets/selo-ta-valendo-club.webp",
     image: "assets/products/ez-vip-men-edp-100ml.webp",
     link: "https://meli.la/347xJMx",
+    active: false,
+    inactiveReason: "Anúncio pausado no Mercado Livre (17/11/2026)",
   },
   {
     name: "Ez Vip Sexy Woman - Eau De Parfum 100ml",
-    category: "Perfumes",
+    category: "Perfumaria",
     description:
       "Eau de Parfum EZ Vip Sexy Woman de 100 ml com frasco feminino em tom rosa.",
     benefits: [
@@ -163,10 +182,10 @@ const products = [
       "Perfume feminino",
       "Boa opção para uso diário",
     ],
-    price: "R$ 43,55",
-    originalPrice: "R$ 68,90",
-    discount: "36% OFF",
-    badge: "assets/selo-ta-valendo-club.png",
+    price: "R$ 68,90",
+    originalPrice: "",
+    discount: "",
+    badge: "assets/selo-ta-valendo-club.webp",
     image: "assets/products/ez-vip-sexy-woman-edp-100ml.webp",
     link: "https://meli.la/23JQrsU",
   },
@@ -180,10 +199,10 @@ const products = [
       "Proteção para frio e inverno",
       "Acabamento impermeável",
     ],
-    price: "R$ 174,97",
+    price: "R$ 78,97",
     originalPrice: "",
     discount: "",
-    badge: "assets/selo-ta-valendo-club.png",
+    badge: "assets/selo-ta-valendo-club.webp",
     image: "assets/products/jaqueta-bobojaco-feminina-puffer.webp",
     link: "https://meli.la/2ezKAAs",
   },
@@ -200,9 +219,11 @@ const products = [
     price: "R$ 160,02",
     originalPrice: "R$ 219,97",
     discount: "27% OFF",
-    badge: "assets/selo-ta-valendo-club.png",
+    badge: "assets/selo-ta-valendo-club.webp",
     image: "assets/products/jaqueta-bobojaco-casaco-forrado.webp",
     link: "https://meli.la/1RabZ4k",
+    active: false,
+    inactiveReason: "Anúncio pausado no Mercado Livre (17/11/2026)",
   },
   {
     name: "Kit Body Splash Masculino Adventus E Enigma 200ml",
@@ -214,10 +235,10 @@ const products = [
       "Frascos de 200 ml",
       "Boa opção para rotina diária",
     ],
-    price: "R$ 84,39",
+    price: "R$ 73,80",
     originalPrice: "R$ 140,00",
-    discount: "39% OFF",
-    badge: "assets/selo-ta-valendo-club.png",
+    discount: "47% OFF no Pix",
+    badge: "assets/selo-ta-valendo-club.webp",
     image: "assets/products/kit-body-splash-masculino-adventus-enigma.webp",
     link: "https://meli.la/2FyriG4",
   },
@@ -231,16 +252,16 @@ const products = [
       "Frascos de 200 ml cada",
       "Fragrâncias para uso diário",
     ],
-    price: "R$ 85,00",
-    originalPrice: "R$ 139,90",
-    discount: "39% OFF",
-    badge: "assets/selo-ta-valendo-club.png",
+    price: "R$ 77,92",
+    originalPrice: "R$ 99,90",
+    discount: "22% OFF",
+    badge: "assets/selo-ta-valendo-club.webp",
     image: "assets/products/kit-body-splash-feminino-barbours.webp",
     link: "https://meli.la/1Y9x1Vo",
   },
   {
     name: "Meoky Copo Térmico Inox 1200ml Com Tampa E Canudo",
-    category: "Casa e Utilidades",
+    category: "Casa e Cozinha",
     description:
       "Copo térmico Meoky em inox com 1200 ml, tampa e canudo para levar no dia a dia.",
     benefits: [
@@ -248,10 +269,10 @@ const products = [
       "Acompanha tampa e canudo",
       "Construção em inox",
     ],
-    price: "R$ 97,00",
+    price: "R$ 94,67",
     originalPrice: "R$ 388,00",
     discount: "75% OFF",
-    badge: "assets/selo-ta-valendo-club.png",
+    badge: "assets/selo-ta-valendo-club.webp",
     image: "assets/products/meoky-copo-termico-1200ml.webp",
     link: "https://meli.la/18WKvyA",
   },
@@ -268,9 +289,11 @@ const products = [
     price: "R$ 66,51",
     originalPrice: "R$ 145,90",
     discount: "54% OFF",
-    badge: "assets/selo-ta-valendo-club.png",
+    badge: "assets/selo-ta-valendo-club.webp",
     image: "assets/products/smartwatch-n10-4-pulseiras.webp",
     link: "https://meli.la/1XyECbu",
+    active: false,
+    inactiveReason: "Anúncio em revisão no Mercado Livre (17/11/2026)",
   },
   {
     name: "Taiff Escova Secadora Gloss Bivolt Rose Rosa",
@@ -282,10 +305,10 @@ const products = [
       "Seca e modela",
       "Acabamento rose",
     ],
-    price: "R$ 162,58",
-    originalPrice: "R$ 422,43",
-    discount: "61% OFF no Pix",
-    badge: "assets/selo-ta-valendo-club.png",
+    price: "R$ 161,00",
+    originalPrice: "R$ 299,00",
+    discount: "46% OFF",
+    badge: "assets/selo-ta-valendo-club.webp",
     image: "assets/products/taiff-escova-secadora-gloss-rose.webp",
     link: "https://meli.la/2cdHrpj",
   },
@@ -299,16 +322,16 @@ const products = [
       "Detalhes em zircônia",
       "Boa opção para presente",
     ],
-    price: "R$ 34,20",
+    price: "R$ 36,90",
     originalPrice: "R$ 89,99",
-    discount: "62% OFF",
-    badge: "assets/selo-ta-valendo-club.png",
+    discount: "58% OFF",
+    badge: "assets/selo-ta-valendo-club.webp",
     image: "assets/products/conjunto-colar-brinco-zirconia-ouro.webp",
     link: "https://meli.la/21BMccY",
   },
   {
     name: "Fritadeira Air Fryer Forno Oven 12l, Mondial, 2000w - Afon-12l-bi",
-    category: "Eletroportáteis",
+    category: "Casa e Cozinha",
     description:
       "Air fryer forno oven Mondial de 12 litros e 2000 W para preparar receitas com praticidade.",
     benefits: [
@@ -316,10 +339,10 @@ const products = [
       "Potência de 2000 W",
       "Formato forno oven",
     ],
-    price: "R$ 599,90",
+    price: "R$ 579,90",
     originalPrice: "R$ 699,00",
-    discount: "14% OFF",
-    badge: "assets/selo-ta-valendo-club.png",
+    discount: "17% OFF",
+    badge: "assets/selo-ta-valendo-club.webp",
     image: "assets/products/mondial-air-fryer-forno-oven-12l.webp",
     link: "https://meli.la/2NwY8fi",
   },
@@ -333,10 +356,10 @@ const products = [
       "Acompanha cinta liga",
       "Modelo com renda",
     ],
-    price: "R$ 96,90",
+    price: "R$ 89,90",
     originalPrice: "R$ 139,40",
-    discount: "30% OFF",
-    badge: "assets/selo-ta-valendo-club.png",
+    discount: "35% OFF",
+    badge: "assets/selo-ta-valendo-club.webp",
     image: "assets/products/conjunto-lingerie-cinta-liga.webp",
     link: "https://meli.la/2yKnNw7",
   },
@@ -350,10 +373,10 @@ const products = [
       "Uso muscular e fisioterapia",
       "Acompanha ponteiras de massagem",
     ],
-    price: "R$ 31,00",
+    price: "R$ 30,88",
     originalPrice: "",
     discount: "",
-    badge: "assets/selo-ta-valendo-club.png",
+    badge: "assets/selo-ta-valendo-club.webp",
     image: "assets/products/massageador-muscular-pistola.webp",
     link: "https://meli.la/1iEhxD6",
   },
@@ -367,10 +390,10 @@ const products = [
       "Revestimento antiaderente",
       "Cor vermelha",
     ],
-    price: "R$ 372,42",
-    originalPrice: "R$ 457,23",
-    discount: "18% OFF",
-    badge: "assets/selo-ta-valendo-club.png",
+    price: "R$ 388,00",
+    originalPrice: "R$ 439,99",
+    discount: "11% OFF",
+    badge: "assets/selo-ta-valendo-club.webp",
     image: "assets/products/jogo-panelas-brinox-ceramic-life-vermelho.webp",
     link: "https://meli.la/1Hs478q",
   },
@@ -384,10 +407,10 @@ const products = [
       "Proteção IPX4",
       "Acompanha estojo de carregamento",
     ],
-    price: "R$ 128,04",
+    price: "R$ 99,00",
     originalPrice: "R$ 199,00",
-    discount: "35% OFF no Pix ou Saldo no Mercado Pago",
-    badge: "assets/selo-ta-valendo-club.png",
+    discount: "50% OFF",
+    badge: "assets/selo-ta-valendo-club.webp",
     image: "assets/products/fone-philips-tws-tat1109bk.webp",
     link: "https://meli.la/2Qvk8PT",
   },
@@ -404,9 +427,11 @@ const products = [
     price: "R$ 481,42",
     originalPrice: "R$ 999,00",
     discount: "51% OFF no Pix",
-    badge: "assets/selo-ta-valendo-club.png",
+    badge: "assets/selo-ta-valendo-club.webp",
     image: "assets/products/barraca-camping-6-8-pessoas.webp",
     link: "https://meli.la/26zQnNE",
+    active: false,
+    inactiveReason: "Link de afiliado quebrado: abre um perfil vazio (17/11/2026)",
   },
   {
     name: "Kit 2 Baby Doll Curto Feminino Fresquinho Verão Promoção",
@@ -418,10 +443,10 @@ const products = [
       "Modelo curto",
       "Tecido leve para o verão",
     ],
-    price: "R$ 48,02",
-    originalPrice: "R$ 58,99",
-    discount: "18% OFF",
-    badge: "assets/selo-ta-valendo-club.png",
+    price: "R$ 57,94",
+    originalPrice: "R$ 60,99",
+    discount: "5% OFF",
+    badge: "assets/selo-ta-valendo-club.webp",
     image: "assets/products/kit-2-baby-doll-curto-feminino.webp",
     link: "https://meli.la/2pb8Yum",
   },
@@ -435,10 +460,10 @@ const products = [
       "Bolso canguru",
       "Capuz com cordão",
     ],
-    price: "R$ 135,00",
+    price: "R$ 99,90",
     originalPrice: "R$ 149,00",
-    discount: "9% OFF",
-    badge: "assets/selo-ta-valendo-club.png",
+    discount: "32% OFF",
+    badge: "assets/selo-ta-valendo-club.webp",
     image: "assets/products/kit-2-blusas-moletom-masculino.webp",
     link: "https://meli.la/2sVdoLt",
   },
@@ -450,7 +475,7 @@ const categoryFilter = document.querySelector("#categoryFilter");
 const clearFilters = document.querySelector("#clearFilters");
 const productsCount = document.querySelector("#productsCount");
 const productsEmpty = document.querySelector("#productsEmpty");
-const displayProducts = [...products].reverse();
+const displayProducts = products.filter((product) => product.active !== false).reverse();
 
 function normalizeText(value) {
   return value
@@ -538,7 +563,61 @@ function clearProductFilters() {
   renderProducts();
 }
 
+function getDiscountPercent(product) {
+  const match = /(\d+)\s*%/.exec(product.discount || "");
+  return match ? Number(match[1]) : 0;
+}
+
+// O destaque do topo é sempre o produto ativo com o maior desconto.
+function renderHeroDeal() {
+  const heroDeal = document.querySelector("#heroDeal");
+  const topDeal = [...displayProducts].sort(
+    (a, b) => getDiscountPercent(b) - getDiscountPercent(a)
+  )[0];
+
+  if (!heroDeal || !topDeal || !getDiscountPercent(topDeal)) return;
+
+  heroDeal.innerHTML = `
+    <a class="showcase-thumb" href="${topDeal.link}" target="_blank" rel="noopener sponsored" tabindex="-1" aria-hidden="true">
+      <img src="${topDeal.image}" alt="" />
+    </a>
+    <div class="showcase-text">
+      <span class="showcase-label">Maior desconto do catálogo</span>
+      <strong>${topDeal.name}</strong>
+      <p>
+        <b>${topDeal.price}</b>
+        <s>${topDeal.originalPrice}</s>
+        <span class="showcase-discount">${topDeal.discount}</span>
+      </p>
+      <a class="showcase-link" href="${topDeal.link}" target="_blank" rel="noopener sponsored">
+        Ver no Mercado Livre
+      </a>
+    </div>
+  `;
+}
+
+function renderCampaign() {
+  const campaignPill = document.querySelector("#campaignPill");
+
+  if (!campaignPill || !campaign.label) return;
+  if (new Date() > new Date(`${campaign.until}T23:59:59`)) return;
+
+  campaignPill.textContent = campaign.label;
+  campaignPill.hidden = false;
+}
+
+function renderPricesNote() {
+  const pricesNote = document.querySelector("#pricesNote");
+
+  if (!pricesNote) return;
+
+  pricesNote.textContent = `Preços conferidos em ${pricesCheckedAt}. Eles podem mudar: vale o valor da página do Mercado Livre.`;
+}
+
 populateCategoryFilter();
+renderHeroDeal();
+renderCampaign();
+renderPricesNote();
 productSearch.addEventListener("input", renderProducts);
 categoryFilter.addEventListener("change", renderProducts);
 clearFilters.addEventListener("click", clearProductFilters);

@@ -8,6 +8,26 @@
       content="Tá Valendo Club: catálogo de achadinhos e ofertas selecionadas com links de afiliado do Mercado Livre."
     />
     <title>Tá Valendo Club | Achadinhos e Ofertas</title>
+    <link rel="canonical" href="https://coldxx.github.io/ta-valendo-club/" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <meta name="theme-color" content="#240047" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Tá Valendo Club" />
+    <meta property="og:title" content="Tá Valendo Club | Achadinhos e Ofertas" />
+    <meta
+      property="og:description"
+      content="Achadinhos selecionados no Mercado Livre, com preço conferido e link direto para a oferta."
+    />
+    <meta property="og:url" content="https://coldxx.github.io/ta-valendo-club/" />
+    <meta
+      property="og:image"
+      content="https://coldxx.github.io/ta-valendo-club/assets/og-ta-valendo-club.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -20,7 +40,7 @@
     <header class="site-header">
       <nav class="nav" aria-label="Navegação principal">
         <a class="brand" href="#" aria-label="Tá Valendo Club">
-          <img src="assets/selo-ta-valendo-club.png" alt="" class="brand-mark" />
+          <img src="assets/selo-ta-valendo-club.webp" alt="" class="brand-mark" />
           <span>Tá Valendo Club</span>
         </a>
         <a class="nav-action" href="#produtos">Ver ofertas</a>
@@ -31,6 +51,7 @@
       <section class="hero">
         <div class="hero-content">
           <div class="hero-copy">
+            <span class="campaign-pill" id="campaignPill" hidden></span>
             <h1>Achadinhos que realmente valem a pena</h1>
             <p>
               Produtos selecionados com ofertas, estilo e praticidade para você comprar com segurança.
@@ -41,24 +62,20 @@
           <div class="hero-showcase" aria-label="Destaque de oferta">
             <div class="showcase-card">
               <img
-                src="assets/selo-ta-valendo-club.png"
+                src="assets/selo-ta-valendo-club.webp"
                 alt="Selo Tá Valendo Club"
                 class="deal-seal"
               />
               <img
-                src="assets/logo-ta-valendo-club.png"
+                src="assets/logo-ta-valendo-club.webp"
                 alt="Tá Valendo Club"
                 class="showcase-logo"
               />
-              <div class="showcase-shirt" aria-hidden="true">
-                <div class="shirt-neck"></div>
-                <div class="shirt-body">
-                  <span>BR</span>
+              <div class="showcase-deal" id="heroDeal">
+                <div class="showcase-text">
+                  <strong>Ofertas reais. Benefícios de verdade.</strong>
+                  <p>Achadinhos selecionados com a estética e confiança do Tá Valendo Club.</p>
                 </div>
-              </div>
-              <div>
-                <strong>Ofertas reais. Benefícios de verdade.</strong>
-                <p>Achadinhos selecionados com a estética e confiança do Tá Valendo Club.</p>
               </div>
             </div>
           </div>
@@ -89,6 +106,7 @@
           <button class="filter-clear" id="clearFilters" type="button">Limpar</button>
         </div>
         <p class="products-count" id="productsCount" aria-live="polite"></p>
+        <p class="prices-note" id="pricesNote"></p>
         <div class="products-empty" id="productsEmpty" hidden>Nenhum produto encontrado.</div>
         <div class="products-grid" id="productsGrid" aria-live="polite"></div>
       </section>
