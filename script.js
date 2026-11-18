@@ -467,6 +467,91 @@ const products = [
     image: "assets/products/kit-2-blusas-moletom-masculino.webp",
     link: "https://meli.la/2sVdoLt",
   },
+  {
+    name: "Garrafa Térmica Termolar Lúmina Bomba De Pressão 1L",
+    category: "Verão",
+    description:
+      "Garrafa térmica Termolar Lúmina de 1 litro com bomba de pressão para servir sem precisar virar.",
+    benefits: [
+      "Capacidade de 1 litro",
+      "Bomba de pressão para servir",
+      "Mais de 100 mil vendidos no Mercado Livre",
+    ],
+    price: "R$ 78,90",
+    originalPrice: "R$ 109,90",
+    discount: "28% OFF",
+    badge: "assets/selo-ta-valendo-club.webp",
+    image: "assets/products/garrafa-termica-termolar-lumina-1l.webp",
+    link: "https://meli.la/2NQU3Mg",
+  },
+  {
+    name: "Bolsa Térmica Marmita Lancheira Com Alça Transversal Tche Amo Preta",
+    category: "Verão",
+    description:
+      "Bolsa térmica para marmita e lanche, com alça transversal ajustável e removível e alça de mão reforçada.",
+    benefits: [
+      "2 compartimentos",
+      "Alça transversal ajustável e removível",
+      "Conserva quente ou frio",
+    ],
+    price: "R$ 34,65",
+    originalPrice: "R$ 52,90",
+    discount: "34% OFF",
+    badge: "assets/selo-ta-valendo-club.webp",
+    image: "assets/products/bolsa-termica-marmita-tche-amo.webp",
+    link: "https://meli.la/2BrpNyj",
+  },
+  {
+    name: "Climatizador Portátil Frio Midea AKAF1 Branco",
+    category: "Verão",
+    description:
+      "Climatizador portátil Midea com função de umidificação, três velocidades e controle remoto.",
+    benefits: [
+      "Tanque de água de 4,5 litros",
+      "Três velocidades de ventilação",
+      "Controle remoto incluído",
+    ],
+    price: "R$ 404,10",
+    originalPrice: "R$ 649,00",
+    discount: "37% OFF no Pix",
+    badge: "assets/selo-ta-valendo-club.webp",
+    image: "assets/products/climatizador-midea-akaf1.webp",
+    link: "https://meli.la/1m1aqgv",
+  },
+  {
+    name: "Caixa Térmica SUV Cooler Com Alça 20 Litros Termolar Preto E Amarelo",
+    category: "Verão",
+    description:
+      "Caixa térmica Termolar de 20 litros com alça, para levar bebida e comida à praia, à pesca e ao camping.",
+    benefits: [
+      "Capacidade de 20 litros",
+      "Alça para transporte",
+      "Para praia, pesca e camping",
+    ],
+    price: "R$ 76,52",
+    originalPrice: "R$ 120,00",
+    discount: "36% OFF",
+    badge: "assets/selo-ta-valendo-club.webp",
+    image: "assets/products/cooler-suv-20l-termolar.webp",
+    link: "https://meli.la/1HQUe5Y",
+  },
+  {
+    name: "Raquete Elétrica Mata Mosquito Recarregável Bivolt Crowley",
+    category: "Verão",
+    description:
+      "Raquete elétrica recarregável e bivolt para mosquito, mosca e pernilongo.",
+    benefits: [
+      "Bateria recarregável",
+      "Bivolt",
+      "Mais de 100 mil vendidos no Mercado Livre",
+    ],
+    price: "R$ 27,90",
+    originalPrice: "R$ 49,90",
+    discount: "44% OFF",
+    badge: "assets/selo-ta-valendo-club.webp",
+    image: "assets/products/raquete-eletrica-mata-mosquito-crowley.webp",
+    link: "https://meli.la/32HTyRC",
+  },
 ];
 
 const productsGrid = document.querySelector("#productsGrid");
